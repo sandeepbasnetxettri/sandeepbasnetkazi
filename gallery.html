@@ -27,7 +27,7 @@
     <!-- Custom CSS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
     <link rel="icon" type="image/png" href="image/19.png">
-    <title>sandeepbasnetxettri</title>
+    <title>Sandeep Basnet Gallery</title>
     <script>
         tailwind.config = {
             theme: {
@@ -59,9 +59,16 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
             gap: 1.5rem;
             padding: 1.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                padding: 1rem 0.5rem;
+                gap: 1rem;
+            }
         }
 
         .lightbox {
@@ -107,11 +114,14 @@
             border: 2px solid white;
         }
     </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6210720555707719"
+        crossorigin="anonymous"></script>
 </head>
 
 <body class="bg-white">
     <header>
-        <a href="index.html" class="logo"><i class="fab fa-node-sandeep"></i> Sandeep kazi </a>
+        <a href="index.html" class="logo"><i class="fab fa-node-sandeep"></i> sandeepbasnet </a>
 
         <div id="menu" class="fas fa-bars"></div>
         <nav class="navbar">
@@ -133,7 +143,7 @@
         <div class="container mx-auto px-4 py-20 relative">
             <div class="max-w-2xl">
                 <h1 class="text-5xl font-bold text-gray-900 mb-6">
-                    Welcome to Kazi 's Gallery
+                    Welcome to Sandeep basnet's Gallery
                 </h1>
             </div>
         </div>
@@ -478,9 +488,10 @@
 
             <div class="box">
                 <h3>contact info</h3>
-                <p> <i class="fas fa-phone"></i>+977 9768827327</p>
+                <p> <i class="fas fa-phone-alt"></i> Call / WhatsApp: <a href="tel:+9779768827327"
+                        style="color:inherit;">+977 9768827327</a></p>
                 <p> <i class="fas fa-envelope"></i>sandeepbasnetxettri@gmail.com</p>
-                <p> <i class="fas fa-map-marked-alt"></i>nepal , Dumkibas</p>
+                <p> <i class="fas fa-map-marked-alt"></i>Dumkibas, Nepal</p>
                 <div class="share">
 
                     <li><a class="github" aria-label="GitHub" href="https://github.com/sandeepbasnetxettri"
@@ -500,6 +511,14 @@
 
     </section>
     <!-- footer section ends -->
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/9779768827327" target="_blank" rel="noopener noreferrer" id="whatsapp-fab"
+        aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-tooltip">Chat with us on WhatsApp</span>
+    </a>
+
 
     <!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
 
