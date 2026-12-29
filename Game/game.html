@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c16">
+  <meta name="description" content="Neon Rift — a fast, luminous arcade game. Gather shards, dodge the riftborn, and find your way through.">
+  <title>Neon Rift — Arcade Survival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo"><i class="fas fa-code"></i> Sandeep Basnet </a>
+
+    <div id="menu" class="fas fa-bars"></div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a class="active" href="game.html">Game</a></li>
+        <li><a href="../gallery.html">Gallery</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div id="loadingScreen" class="loading-screen" aria-label="Loading game">
+    <div class="loading-mark"><span class="mark-core"></span><span class="mark-ring"></span></div>
+    <p class="eyebrow">A NEON RIFT ORIGINAL</p>
+    <h1>NEON<span>RIFT</span></h1>
+    <div class="loading-track"><i id="loadingBar"></i></div>
+    <p class="loading-caption">Tuning the atmosphere<span class="loading-dots">...</span></p>
+  </div>
+
+  <main id="app" class="app is-loading" aria-live="polite">
+    <canvas id="gameCanvas" aria-label="Neon Rift game arena"></canvas>
+    <div class="ambient-vignette" aria-hidden="true"></div>
+
+    <header id="gameHud" class="game-hud hidden">
+      <button class="hud-brand" data-action="home" aria-label="Return to menu"><span class="mini-mark">✦</span><span>NEON<span class="brand-light">RIFT</span></span></button>
+      <div class="hud-center">
+        <div class="hud-stat"><span class="stat-label">SECTOR</span><strong id="hudLevel">01 <small>/ 50</small></strong></div>
+        <div class="hud-stat score-stat"><span id="hudShardLabel" class="stat-label">SHARDS</span><strong id="hudShards">0 <small>/ 4</small></strong></div>
+        <div class="hud-stat"><span class="stat-label">SCORE</span><strong id="hudScore">000000</strong></div>
+      </div>
+      <div class="hud-right">
+        <div class="health-row" id="hudHealth" aria-label="3 lives remaining"></div>
+        <div class="timer-pill"><span class="timer-dot"></span><strong id="hudTimer">01:30</strong></div>
+        <button class="icon-button pause-button" data-action="pause" aria-label="Pause game"><span class="pause-glyph">Ⅱ</span></button>
+      </div>
+    </header>
+
+    <div id="objectiveBanner" class="objective-banner hidden"><span id="objectiveBadge">MISSION</span><span id="objectiveText"></span></div>
+    <div id="bossHud" class="boss-hud hidden"><div class="boss-caption"><span id="bossName">RIFT WARDEN</span><span id="bossHealthText">00 / 00</span></div><div class="boss-track"><i id="bossHealthBar"></i></div></div>
+
+    <div id="gameHint" class="game-hint hidden"><span class="hint-key">SPACE</span><span>PHASE DASH · AUTO-AIMS</span><i></i><span class="hint-key">CLICK</span><span>PULSE</span></div>
+    <div id="toast" class="toast" role="status"></div>
+
+    <section id="touchControls" class="touch-controls hidden" aria-label="Touch game controls">
+      <div class="stick-base" id="stickBase" aria-label="Movement joystick"><div id="stickKnob" class="stick-knob"></div></div>
+      <div class="touch-actions">
+        <button id="touchPulse" class="touch-action pulse-action" aria-label="Pulse"><span>◎</span><small>PULSE</small></button>
+        <button id="touchDash" class="touch-action dash-action" aria-label="Phase dash"><span>↗</span><small>DASH</small></button>
+      </div>
+    </section>
+
+    <section id="screen-menu" class="screen active" aria-labelledby="menuTitle">
+      <div class="menu-layout">
+        <div class="hero-copy">
+          <div class="season-tag"><span></span> SEASON 01 <b>·</b> THE FIRST BREACH</div>
+          <h2 id="menuTitle">Super<br><em>Adventure.</em></h2>
+          <p class="hero-sub">Fifty sectors stand between you and the breach. Learn each signal, outlast its hunters, and reach the final guardian.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-action="start"><span>ENTER THE RIFT</span><b>↗</b></button>
+            <button id="continueButton" class="button button-secondary" data-action="continue"><span>CONTINUE RUN</span><b>→</b></button>
+          </div>
+          <div class="hero-foot"><span class="live-indicator"></span> <span id="menuBest">BEST RUN&nbsp; —</span><span class="foot-divider"></span><span id="menuProgress">0 / 50 CLEARED</span></div>
+          <p id="exitSavedMessage" class="exit-saved-message" role="status" hidden>✓ Progress saved. You can safely close this browser tab now.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
+          <div class="art-rift"><span></span><i></i><b></b></div>
+          <div class="art-particle particle-one"></div><div class="art-particle particle-two"></div><div class="art-particle particle-three"></div>
+          <div class="art-caption"><span>FIG. 01</span><i></i><span>ANOMALY FIELD</span></div>
+          <div class="art-coordinate">44° 09' N<br>RIFT / 001</div>
+        </div>
+      </div>
+      <nav class="menu-nav" aria-label="Game menu">
+        <button data-action="instructions"><span class="nav-icon">⌘</span> HOW TO PLAY</button>
+        <button data-action="difficulty"><span class="nav-icon">◈</span> DIFFICULTY</button>
+        <button data-action="highscores"><span class="nav-icon">↟</span> HIGH SCORES</button>
+        <button data-action="achievements"><span class="nav-icon">✧</span> ACHIEVEMENTS</button>
+        <button data-action="settings"><span class="nav-icon">⚙</span> SETTINGS</button>
+        <button data-action="about"><span class="nav-icon">ⓘ</span> ABOUT</button>
+        <button class="exit-nav-button" data-action="exit-open"><span class="nav-icon" aria-hidden="true">⏻</span> EXIT GAME</button>
+      </nav>
+      <div class="menu-meta"><span>© 2026 NEON RIFT</span><span>BUILT FOR THE BRAVE</span><span class="version">v1.0.0</span></div>
+    </section>
+
+    <section id="screen-instructions" class="screen modal-screen" aria-labelledby="instructionsTitle">
+      <article class="panel wide-panel">
+        <button class="close-button" data-action="menu" aria-label="Close">×</button>
+        <p class="eyebrow">FIELD MANUAL / 001</p><h2 id="instructionsTitle">HOW TO <em>SURVIVE</em></h2>
+        <p class="panel-lead">Every sector has its own objective: recover shards, defeat hunters or a guardian, activate relays, or survive the timer. Complete the objective to open the rift, then reach the exit.</p>
+        <div class="instructions-grid">
+          <div class="instruction-card"><span class="instruction-symbol">⌨</span><div><h3>MOVE</h3><p>Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys to navigate the arena.</p></div></div>
+          <div class="instruction-card"><span class="instruction-symbol">⇧</span><div><h3>PHASE DASH</h3><p>Press <kbd>SPACE</kbd> to burst through danger. If you are not steering, the dash targets the nearest hunter. You are briefly invulnerable.</p></div></div>
+          <div class="instruction-card"><span class="instruction-symbol">◎</span><div><h3>RIFT PULSE</h3><p>Click or tap the arena to release a pulse that stuns nearby riftborn.</p></div></div>
+          <div class="instruction-card"><span class="instruction-symbol">✧</span><div><h3>READ THE MISSION</h3><p>Each sector has a different goal: collect, hunt, activate relays, survive, race, or defeat its guardian.</p></div></div>
+        </div>
+        <div class="panel-controls-note">GAMEPAD-FREE ARCADE ACTION <span>·</span> MADE FOR KEYBOARD & TOUCH</div>
+        <button class="button button-primary panel-cta" data-action="difficulty"><span>CHOOSE YOUR RUN</span><b>↗</b></button>
+      </article>
+    </section>
+
+    <section id="screen-difficulty" class="screen modal-screen" aria-labelledby="difficultyTitle">
+      <article class="panel difficulty-panel">
+        <button class="close-button" data-action="menu" aria-label="Close">×</button>
+        <p class="eyebrow">CALIBRATE YOUR SIGNAL / 002</p><h2 id="difficultyTitle">CHOOSE YOUR <em>RUN</em></h2>
+        <p class="panel-lead">Every sector escalates. Set the frequency you can handle.</p>
+        <div class="difficulty-options">
+          <button class="difficulty-card" data-action="choose-difficulty" data-difficulty="easy"><span class="difficulty-num">01</span><span class="difficulty-icon">◌</span><strong>GUIDED</strong><small>For the curious</small><span class="difficulty-detail">More time · Slower hunters</span><i>SELECT ↗</i></button>
+          <button class="difficulty-card selected" data-action="choose-difficulty" data-difficulty="medium"><span class="difficulty-num">02</span><span class="difficulty-icon">◉</span><strong>STANDARD</strong><small>The intended signal</small><span class="difficulty-detail">A fair fight · Faster each sector</span><i>SELECT ↗</i></button>
+          <button class="difficulty-card" data-action="choose-difficulty" data-difficulty="hard"><span class="difficulty-num">03</span><span class="difficulty-icon">✺</span><strong>OVERRUN</strong><small>For the fearless</small><span class="difficulty-detail">Less time · Relentless hunters</span><i>SELECT ↗</i></button>
+        </div>
+        <button class="text-button" data-action="menu">← BACK TO MAIN MENU</button>
+      </article>
+    </section>
+
+    <section id="screen-levels" class="screen modal-screen" aria-labelledby="levelsTitle">
+      <article class="panel campaign-panel">
+        <header class="campaign-heading"><div><p class="eyebrow">THE BREACH / CAMPAIGN MAP</p><h2 id="levelsTitle">SELECT YOUR <em>SECTOR</em></h2><p class="panel-lead">Clear a sector to unlock the next. Replay anything already within reach.</p></div><button class="text-button campaign-difficulty" data-action="difficulty">DIFFICULTY: <span id="campaignDifficulty">STANDARD</span> ↗</button></header>
+        <div class="campaign-progress"><div class="campaign-progress-copy"><span><b id="completedCount">0</b> / 50 SECTORS CLEARED</span><span id="campaignPercent">0%</span></div><div class="campaign-progress-track"><i id="campaignProgressBar"></i></div></div>
+        <div class="campaign-dashboard" aria-label="Campaign progress dashboard"><div><span>CURRENT LEVEL</span><strong id="campaignCurrentLevel">01 / 50</strong></div><div><span>LEVEL DIFFICULTY</span><strong id="campaignCurrentDifficulty">VERY EASY</strong></div><div><span>HIGHEST UNLOCKED</span><strong id="campaignHighestLevel">01 / 50</strong></div><div><span>PLAYER SCORE</span><strong id="campaignTotalScore">000000</strong></div></div>
+        <div class="campaign-toolbar"><div class="level-ranges" role="group" aria-label="Filter level range"><button class="range-button active" data-range="all">ALL</button><button class="range-button" data-range="1">01–10</button><button class="range-button" data-range="11">11–20</button><button class="range-button" data-range="21">21–30</button><button class="range-button" data-range="31">31–40</button><button class="range-button" data-range="41">41–50</button></div><label class="level-search"><span>⌕</span><input id="levelSearch" type="search" placeholder="Find a level" aria-label="Search levels"></label></div>
+        <div id="levelGrid" class="level-grid" aria-label="Fifty campaign levels"></div>
+        <div class="campaign-footer"><div class="campaign-selection"><div class="selected-level-emblem" id="selectedLevelEmblem">01</div><div><span class="eyebrow" id="selectedLevelBand">VERY EASY · SECTOR 01</span><strong id="selectedLevelTitle">THE FIRST SIGNAL</strong><small id="selectedLevelDescription">Gather shards and reach the open rift.</small></div></div><div class="campaign-rewards"><span>◈ <b id="walletCoins">0</b></span><span class="banked-score">Σ <b id="bankedScore">0</b></span><label for="skinSelect">PILOT SHELL</label><select id="skinSelect" aria-label="Choose an unlocked pilot skin"></select></div><button id="launchLevel" class="button button-primary" data-action="launch-level"><span>PLAY SECTOR 01</span><b>↗</b></button></div>
+      </article>
+    </section>
+
+    <section id="screen-pause" class="screen modal-screen" aria-labelledby="pauseTitle">
+      <article class="panel compact-panel pause-panel">
+        <p class="eyebrow">SIGNAL HELD / RUN PAUSED</p><h2 id="pauseTitle">TAKE A <em>BREATH.</em></h2>
+        <p class="panel-lead">Your progress is saved automatically.</p>
+        <div class="stacked-actions"><button class="button button-primary" data-action="resume"><span>RESUME RUN</span><b>▶</b></button><button class="button button-secondary" data-action="restart"><span>RESTART SECTOR</span><b>↻</b></button><button class="text-button" data-action="home">RETURN TO MAIN MENU</button><button class="button exit-button" data-action="exit-open"><span><span class="exit-icon" aria-hidden="true">⏻</span> EXIT GAME</span><b>↗</b></button></div>
+      </article>
+    </section>
+
+    <section id="screen-exit-confirm" class="screen modal-screen exit-confirm-screen" aria-labelledby="exitConfirmTitle" aria-modal="true" role="dialog">
+      <article class="panel compact-panel exit-confirm-panel">
+        <div class="exit-confirm-icon" aria-hidden="true">⏻</div>
+        <p class="eyebrow">SAFE EXIT / PROGRESS SAVED</p>
+        <h2 id="exitConfirmTitle">Are you sure you want to exit the game?</h2>
+        <p class="panel-lead">Your current level, score, unlocked sectors, and rewards will be saved. The game will return to the main menu so you can safely close this browser tab.</p>
+        <div class="exit-confirm-actions">
+          <button class="button exit-confirm-yes" data-action="exit-confirm"><span>YES – EXIT GAME</span><b>↗</b></button>
+          <button class="button button-secondary" data-action="exit-cancel"><span>NO – CONTINUE PLAYING</span><b>▶</b></button>
+        </div>
+      </article>
+    </section>
+
+    <section id="screen-levelcomplete" class="screen modal-screen" aria-labelledby="completeTitle">
+      <article class="panel compact-panel result-panel">
+        <div class="result-emblem">✦</div><p class="eyebrow">SIGNAL STABILIZED / SECTOR <span id="completeLevel">01</span></p><h2 id="completeTitle">SECTOR <em>CLEARED.</em></h2>
+        <p class="panel-lead" id="completeMessage">A new fragment is in your hands. The signal grows stronger.</p>
+        <div id="earnedStars" class="earned-stars" aria-label="Stars earned">★★★</div>
+        <div class="result-metrics"><div><span>RUN SCORE</span><strong id="completeScore">000000</strong></div><div><span>STAR RATING</span><strong id="completeStarCount">1 / 3</strong></div><div><span>COINS EARNED</span><strong id="completeCoins">00</strong></div></div>
+        <button class="button button-primary" data-action="next-level"><span id="nextLevelLabel">ENTER NEXT SECTOR</span><b>↗</b></button><button class="text-button" data-action="level-select">CAMPAIGN MAP</button>
+      </article>
+    </section>
+
+    <section id="screen-gameover" class="screen modal-screen" aria-labelledby="gameoverTitle">
+      <article class="panel compact-panel result-panel">
+        <div class="result-emblem defeated">⌁</div><p class="eyebrow">SIGNAL LOST / RUN ENDED</p><h2 id="gameoverTitle">THE RIFT <em>REMAINS.</em></h2>
+        <p class="panel-lead" id="gameoverMessage">The signal went quiet. Catch your breath and try again.</p>
+        <div class="result-metrics"><div><span>FINAL SCORE</span><strong id="finalScore">000000</strong></div><div><span>SECTORS</span><strong id="finalLevel">01 / 50</strong></div><div><span>SHARDS</span><strong id="finalPickups">00</strong></div></div>
+        <button class="button button-primary" data-action="retry"><span>PLAY AGAIN</span><b>↻</b></button><button class="text-button" data-action="menu">RETURN TO MAIN MENU</button>
+      </article>
+    </section>
+
+    <section id="screen-victory" class="screen modal-screen" aria-labelledby="victoryTitle">
+      <article class="panel compact-panel result-panel victory-panel">
+        <div class="result-emblem champion-emblem">✦</div><p class="eyebrow">CONGRATULATIONS / ULTIMATE CHALLENGE COMPLETE</p><h2 id="victoryTitle">ULTIMATE <em>CHAMPION.</em></h2>
+        <p class="panel-lead">The final guardian has fallen. Fifty sectors, one legendary pilot.</p>
+        <div class="result-score"><span>FINAL SCORE</span><strong id="victoryScore">000000</strong></div>
+        <div class="victory-stats" id="victoryStats"></div>
+        <button class="button button-primary" data-action="retry"><span>RUN IT BACK</span><b>↻</b></button><button class="text-button" data-action="menu">RETURN TO MAIN MENU</button>
+      </article>
+    </section>
+
+    <section id="screen-settings" class="screen modal-screen" aria-labelledby="settingsTitle">
+      <article class="panel compact-panel settings-panel">
+        <button class="close-button" data-action="menu" aria-label="Close">×</button><p class="eyebrow">TUNE YOUR EXPERIENCE / 003</p><h2 id="settingsTitle">GAME <em>SETTINGS</em></h2>
+        <div class="settings-list">
+          <div class="setting-row"><div><strong>Sound effects</strong><small>Movement, shards & rift pulses</small></div><button class="toggle" id="soundToggle" data-setting="sound" aria-pressed="true"><span></span></button></div>
+          <div class="setting-row"><div><strong>Ambient score</strong><small>Procedurally generated in your browser</small></div><button class="toggle" id="musicToggle" data-setting="music" aria-pressed="true"><span></span></button></div>
+          <div class="setting-row"><div><strong>Visual effects</strong><small>Particles and screen shake</small></div><button class="toggle" id="effectsToggle" data-setting="effects" aria-pressed="true"><span></span></button></div>
+          <div class="setting-row"><div><strong>Reduced motion</strong><small>Calmer backgrounds and transitions</small></div><button class="toggle" id="motionToggle" data-setting="reducedMotion" aria-pressed="false"><span></span></button></div>
+        </div>
+        <div class="settings-buttons"><button class="button button-secondary" data-action="fullscreen"><span>TOGGLE FULLSCREEN</span><b>⛶</b></button><button class="text-button" data-action="menu">← BACK TO MAIN MENU</button></div>
+      </article>
+    </section>
+
+    <section id="screen-highscores" class="screen modal-screen" aria-labelledby="scoresTitle">
+      <article class="panel compact-panel scores-panel">
+        <button class="close-button" data-action="menu" aria-label="Close">×</button><p class="eyebrow">THE HALL OF SIGNALS / 004</p><h2 id="scoresTitle">HIGH <em>SCORES</em></h2>
+        <div class="score-table"><div class="score-table-head"><span>RANK</span><span>RUNNER</span><span>SECTORS</span><span>SCORE</span></div><ol id="highScoreList"></ol></div>
+        <div id="emptyScores" class="empty-scores"><span>✧</span><strong>NO SIGNALS RECORDED</strong><small>Your first run starts the record.</small></div>
+        <button class="text-button" data-action="menu">← BACK TO MAIN MENU</button>
+      </article>
+    </section>
+
+    <section id="screen-achievements" class="screen modal-screen" aria-labelledby="achievementsTitle">
+      <article class="panel compact-panel achievements-panel">
+        <button class="close-button" data-action="menu" aria-label="Close">×</button><p class="eyebrow">FIELD NOTES / COLLECTED SIGNALS</p><h2 id="achievementsTitle">ACHIEVE <em>MORE</em></h2>
+        <p class="panel-lead">Campaign badges earned across all fifty sectors.</p>
+        <div id="achievementList" class="achievement-list"></div>
+        <button class="text-button" data-action="menu">← BACK TO MAIN MENU</button>
+      </article>
+    </section>
+
+    <section id="screen-about" class="screen modal-screen" aria-labelledby="aboutTitle">
+      <article class="panel compact-panel about-panel">
+        <button class="close-button" data-action="menu" aria-label="Close">×</button><p class="eyebrow">A SMALL ARCADE GAME / 005</p><h2 id="aboutTitle">ABOUT <em>THE RIFT</em></h2>
+        <p class="panel-lead">Neon Rift is a fifty-sector arcade campaign. Learn each signal, outsmart its hunters, and face the breach at its source.</p>
+        <div class="about-facts"><div><span>BUILT WITH</span><strong>Canvas · JavaScript · Sound</strong></div><div><span>DESIGNED FOR</span><strong>Keyboard · Touch · Chrome</strong></div><div><span>DEVELOPER</span><strong>Codex collaboration · Vanilla web stack</strong></div></div>
+        <button class="button button-primary" data-action="start"><span>ENTER THE RIFT</span><b>↗</b></button><button class="text-button" data-action="menu">← BACK TO MAIN MENU</button>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
